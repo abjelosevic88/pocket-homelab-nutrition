@@ -132,6 +132,7 @@ func (s *Server) Router() http.Handler {
 			r.Get("/export.csv", s.handleExportCSV)
 			r.Post("/import", s.handleImport)
 			r.Get(strings.TrimPrefix(core.PortablePath, "/api/v1"), portable.Handler())
+			r.Get(strings.TrimPrefix(core.RecordsPath, "/api/v1"), s.recordsRoute().Handler())
 
 			// Pocket Search, Pocket Day and Pocket Hub (capabilities in links.go)
 			r.Get("/pocket/search", core.SearchHandler(s.pocketSearch))

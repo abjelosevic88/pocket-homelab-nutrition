@@ -70,6 +70,10 @@ A **food** has its numbers per 100 g (`unit: "g"`), per 100 ml (`"ml"`) or per s
 
 Each day's totals go to Pocket Health as `dietary_energy`, `protein`, `carbs`, `fat`, `fiber`, `sugar`, `sodium` and `water`, at noon of that day with source `nutrition` (sent again when the day changes).
 
+## Listed fields for analysis (`pocket:records`)
+
+Pocket Insights (or another reader that only analyses) reads `GET /pocket/records` with its own scope `pocket:records` (Pocket Core, `docs/records.md`): every entry of the person's diary, cut down in the app to `id`, `date`, `meal`, `food_id`, `name`, `brand`, `qty`, `serving`, `amount`, `unit`, `kcal`, `protein`, `carbs`, `fat`, `fiber`, `sugar`, `sat_fat`, `sodium`, `source`, `created_at`, `updated_at`. Never the entries' notes. `meta` carries `app` (`pocket-nutrition`), `version` and the contract version `schema_version` (`1`). The scope opens this route only; it does not open the export, and `move:export` does not open this route.
+
 ## AI (Pocket AI or your own OpenAI-compatible key)
 
 | | |

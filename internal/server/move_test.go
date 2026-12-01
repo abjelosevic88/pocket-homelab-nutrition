@@ -32,7 +32,7 @@ func newMoveApp(t *testing.T) *app {
 			return
 		}
 		_ = json.NewEncoder(w).Encode(map[string]any{"active": true, "kind": "delegated", "audience": "nutrition",
-			"scope": map[string]string{"in": core.ScopeMoveImport, "out": core.ScopeMoveExport, "read": "nutrition:read"}[parts[2]],
+			"scope": map[string]string{"in": core.ScopeMoveImport, "out": core.ScopeMoveExport, "read": "nutrition:read", "records": core.ScopeRecords}[parts[2]],
 			"user":  map[string]any{"id": 1, "sub": parts[1] + "@example.com", "email": parts[1] + "@example.com", "name": parts[1], "role": "member"},
 			"app":   map[string]any{"id": 9, "slug": "move", "name": "Pocket Move"}})
 	}))

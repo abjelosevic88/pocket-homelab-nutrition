@@ -484,6 +484,14 @@ func TestManifestOffersCapabilities(t *testing.T) {
 			t.Errorf("no offer for %s: %v", sc, offered)
 		}
 	}
+	offers, _ := sent["offers"].([]any)
+	listed := false
+	for _, o := range offers {
+		listed = listed || o.(map[string]any)["scope"] == core.ScopeRecords
+	}
+	if !listed {
+		t.Errorf("pocket:records is not offered: %v", offers)
+	}
 	// the app's own scopes stay as they were
 	for _, o := range linkOffers {
 		if strings.HasPrefix(o.Scope, "pocket:") {

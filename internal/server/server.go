@@ -213,7 +213,7 @@ func (s *Server) manifest() core.Manifest {
 		Icon:        "/favicon.svg", Version: Version, Category: "Health",
 		URL: s.cfg.CoreAppURL, PublicURL: s.cfg.BaseURL, HealthPath: "/healthz", EnvPrefix: "NUTRITION",
 		Publishes:    eventTopics,
-		Offers:       linkOffers,
+		Offers:       append(append([]core.Offer(nil), linkOffers...), records.Offer()),
 		Portable:     portable,
 		Capabilities: capabilities,
 		Uses:         append(linkUses(), core.InferenceUse()),
